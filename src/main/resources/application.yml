@@ -1,0 +1,26 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: customer
+              uri: http://localhost:8082
+              predicates:
+                - Path=/customer/**
+              filters:
+                - StripPrefix=1
+            - id: order
+              uri: http://localhost:8081
+              predicates:
+                - Path=/order/**
+              filters:
+                - StripPrefix=1
+
+
+
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web.servlet: DEBUG
